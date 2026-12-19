@@ -28,7 +28,41 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int decimal, binary[32], i = 0;
+
+    // Input decimal number
+    printf("Enter a decimal number: ");
+    scanf("%d", &decimal);
+
+    // Handle special case for 0
+    if (decimal == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    // Conversion process: divide by 2 and store remainders
+    while (decimal > 0) {
+        binary[i++] = decimal % 2;
+        decimal /= 2;
+    }
+
+    // Display binary number in reverse order
+    printf("Binary equivalent: ");
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", binary[j]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+Enter a decimal number: 14
+Binary equivalent: 1110
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +101,62 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int matrix[10][10], rows, cols;
+    int i, j, k, min, colIndex, max;
+    int saddleFound = 0;
+
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    for (i = 0; i < rows; i++) {
+        // Find minimum in row i
+        min = matrix[i][0];
+        colIndex = 0;
+        for (j = 1; j < cols; j++) {
+            if (matrix[i][j] < min) {
+                min = matrix[i][j];
+                colIndex = j;
+            }
+        }
+
+        // Check if this minimum is maximum in its column
+        max = min;
+        for (k = 0; k < rows; k++) {
+            if (matrix[k][colIndex] > max) {
+                max = matrix[k][colIndex];
+            }
+        }
+
+        if (min == max) {
+            printf("Saddle point is %d at position (%d,%d)\n", min, i, colIndex);
+            saddleFound = 1;
+            break;
+        }
+    }
+
+    if (!saddleFound) {
+        printf("No saddle point found\n");
+    }
+
+    return 0;
+}
+
 # Output:
+3 3
+3 1 3
+3 2 4
+0 2 3
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +190,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+void reverseString(char str[]) {
+    size_t left = 0;
+    size_t right = strlen(str);  // length of string
+    right--;  // adjust to last index
+
+    while (left < right) {
+        char temp = str[left];
+        str[left] = str[right];
+        str[right] = temp;
+        left++;
+        right--;
+    }
+}
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);  // safe input reading
+
+    reverseString(str);
+
+    printf("Reversed String: %s\n", str);
+    return 0;
+}
+
 # Output:
+Enter a string: hello
+Reversed String: olleh
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +255,55 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+int main() {
+    char str[MAX];
+    int freq[26] = {0};  // Frequency array for a-z
+    int i, len;
+
+    printf("Enter the string: ");
+    fgets(str, sizeof(str), stdin);  // Read string from user
+
+    len = strlen(str);
+
+    // Count frequency of each character
+    for (i = 0; i < len; i++) {
+        if (str[i] >= 'a' && str[i] <= 'z') {
+            freq[str[i] - 'a']++;
+        } else if (str[i] >= 'A' && str[i] <= 'Z') {
+            freq[str[i] - 'A']++;
+        }
+    }
+
+    // Display results
+    printf("\nCharacter frequencies:\n");
+    for (i = 0; i < 26; i++) {
+        if (freq[i] != 0) {
+            printf("'%c' = %d\n", (char)(i + 'a'), freq[i]);
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+Enter the string: Tutorials Point
+Character frequencies:
+'a' = 1
+'i' = 2
+'l' = 1
+'n' = 1
+'o' = 2
+'p' = 1
+'r' = 1
+'s' = 1
+'t' = 3
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +337,68 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+int main() {
+    char str[100];
+    char words[100][50];  // Array to store words
+    int i, j, k, n;
+
+    printf("Enter a sentence: ");
+    fgets(str, sizeof(str), stdin);  // Read the string
+
+    // Split the string into words
+    int wordCount = 0;
+    int wordLen = 0;
+    int currentLen = 0;
+
+    for (i = 0; str[i] != '\0'; i++) {
+        if (str[i] == ' ') {
+            words[wordCount][wordLen] = '\0';
+            wordCount++;
+            wordLen = 0;
+        } else {
+            words[wordCount][wordLen++] = str[i];
+        }
+    }
+    words[wordCount][wordLen] = '\0';  // Null-terminate last word
+
+    // Remove duplicates
+    for (i = 0; i < wordCount; i++) {
+        int present = 0;
+        for (j = i + 1; j < wordCount; j++) {
+            if (strcmp(words[i], words[j]) == 0) {
+                present = 1;
+                break;
+            }
+        }
+        if (present) {
+            // Remove this word from the array
+            for (k = j; k < wordCount - 1; k++) {
+                strcpy(words[k], words[k + 1]);
+            }
+            wordCount--;
+            j--;  // Adjust index after removal
+        }
+    }
+
+    // Display unique words
+    printf("Unique words: ");
+    for (i = 0; i < wordCount; i++) {
+        printf("%s ", words[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+Enter a sentence: Hello Hello World This is is my Laptop Laptop
+Unique words: Hello World This is my Laptop
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
